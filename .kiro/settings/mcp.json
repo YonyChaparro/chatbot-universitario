@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "google-docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@a-bonus/google-docs-mcp"
+      ],
+      "env": {
+        "GOOGLE_CLIENT_ID": "$GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET": "$GOOGLE_CLIENT_SECRET"
+      },
+      "disabled": false
+    },
+    "pinecone": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@pinecone-database/mcp"
+      ],
+      "env": {
+        "PINECONE_API_KEY": "$PINECONE_API_KEY"
+      },
+      "disabled": false
+    },
+    "aws": {
+      "command": "uvx",
+      "args": [
+        "awslabs.aws-serverless-mcp-server@latest",
+        "--allow-write",
+        "--allow-sensitive-data-access"
+      ],
+      "env": {
+        "AWS_PROFILE": "default",
+        "AWS_REGION": "us-east-1"
+      },
+      "disabled": false
+    }
+  }
+}
