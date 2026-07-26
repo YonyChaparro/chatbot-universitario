@@ -65,7 +65,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   return (
     <div className="flex justify-start animate-rise">
       <div
-        className="max-w-[82%] px-[19px] py-[15px] rounded-[22px_22px_22px_6px]"
+        className="max-w-[88%] px-6 py-5 rounded-[22px_22px_22px_6px]"
         style={{
           background: 'linear-gradient(var(--color-glass), var(--color-glass)) padding-box, linear-gradient(120deg, #2f6bff, #7c3aed, #22d3ee) border-box',
           border: '1px solid transparent',
