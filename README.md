@@ -67,7 +67,9 @@ La información de convocatorias estudiantiles en la UNAL está dispersa en múl
 | Vector store | Pinecone serverless (3072 dims, cosine) | Free tier |
 | Embeddings | Gemini Embedding (gemini-embedding-2, 3072 dims) | Free tier |
 | Modelo de chat | Gemini 2.5 Flash | Free tier |
-| Frontend | Vite + TypeScript (sin framework) | — |
+| Frontend | React 19 + TypeScript + Vite + Tailwind CSS | — |
+| Hosting frontend | AWS S3 + CloudFront | Free tier |
+| CI/CD | GitHub Actions (OIDC) | Gratis |
 
 ---
 
@@ -158,6 +160,22 @@ Las 6 API keys de Gemini operan en rotación round-robin automática (si una ret
 - **Host:** `unal-chatbot-dfebtv3.svc.aped-4627-b74a.pinecone.io`
 - **Vectores:** ~1723 (última medición 24 Jul 2026)
 - **Metadata por vector:** doc_id, source, tipo, facultad, fecha_cierre, estado, chunk_index, estimulo_mensual, carga_horaria_semanal, num_estudiantes, nombre_docente, etc.
+
+### S3 + CloudFront (Frontend)
+
+- **Bucket:** `unal-chatbot-frontend` (privado, Block All Public Access)
+- **CloudFront Distribution:** `E2ONKBYNJOWVHT`
+- **Dominio:** https://d21wzophkkd453.cloudfront.net
+- **OAC:** `E2K0QSW3Q06GKU` (S3 origin access control)
+- **SPA routing:** Custom Error 403/404 → `/index.html` (200)
+- **Cache:** Assets hasheados `immutable` (1 año), `index.html` `no-cache`
+
+### IAM (CI/CD)
+
+- **OIDC Provider:** `token.actions.githubusercontent.com`
+- **Role:** `unal-chatbot-github-actions-deploy`
+- **Trust:** solo `repo:YonyChaparro/chatbot-universitario:ref:refs/heads/main`
+- **Permisos:** S3 sync (`unal-chatbot-frontend`) + CloudFront invalidation (`E2ONKBYNJOWVHT`)
 
 ---
 
@@ -264,6 +282,7 @@ chatbot-universitario/
 │   ├── 7. Guía de Desarrollo - Lambdas.md
 │   ├── 8. Guía del Frontend y Panel Admin.md
 │   ├── 9. Alcance Clarificado - Frontend y Panel Admin.md
+│   ├── 10. Despliegue del Frontend.md
 │   ├── Checkpoint.md
 │   └── aws_architecture_report.md
 └── frontend/                    ← código fuente del frontend
