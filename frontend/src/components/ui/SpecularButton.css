@@ -28,6 +28,16 @@
   transition: transform 0.15s ease;
 }
 
+/* Light theme: the WebGL glow is idle (transparent) at rest, so give the
+   button a solid accent fill so its light-colored label/icon stays legible
+   on the light background. The shader glow still renders on top on hover. */
+[data-theme='light'] .specular-button {
+  background: linear-gradient(135deg, var(--color-accent-1), var(--color-accent-2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 6px 18px rgba(47, 107, 255, 0.35);
+}
+
 .specular-button:active {
   transform: scale(0.97);
 }
@@ -38,7 +48,7 @@
 }
 
 .specular-button:disabled {
-  opacity: 0.55;
+  opacity: 1;
   cursor: default;
 }
 
