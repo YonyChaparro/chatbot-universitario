@@ -67,7 +67,7 @@ La información de convocatorias estudiantiles en la UNAL está dispersa en múl
 | Vector store | Pinecone serverless (3072 dims, cosine) | Free tier |
 | Embeddings | Gemini Embedding (gemini-embedding-2, 3072 dims) | Free tier |
 | Modelo de chat | Gemini 2.5 Flash | Free tier |
-| Frontend | React 19 + TypeScript + Vite + Tailwind CSS | — |
+| Frontend | React 19 + TypeScript + Vite + Tailwind CSS | Gratis |
 | Hosting frontend | AWS S3 + CloudFront | Free tier |
 | CI/CD | GitHub Actions (OIDC) | Gratis |
 
