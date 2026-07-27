@@ -13,7 +13,8 @@ La información de convocatorias estudiantiles en la UNAL está dispersa en múl
 | Backend (Lambdas + API Gateway) | ✅ Desplegado y funcional |
 | Base de conocimiento (Pinecone) | ✅ ~1723 vectores indexados |
 | Ingesta automática semanal | ✅ EventBridge activo (lunes 3am UTC) |
-| Frontend (Chat público + Panel admin) | 🚧 En desarrollo (mocks, sin conexión al backend real) |
+| Frontend (Chat público + Panel admin) | ✅ Desplegado en CloudFront |
+| CI/CD (GitHub Actions) | ✅ Deploy automático al push a main |
 
 ---
 
@@ -185,13 +186,19 @@ Las 6 API keys de Gemini operan en rotación round-robin automática (si una ret
 
 **Ubicación:** `frontend/`
 
-**Tech:** Vite + TypeScript vanilla (sin React/Vue/Angular)
+**Tech:** React 19 + TypeScript + Vite + Tailwind CSS
 
-**Dos puntos de entrada (bundles separados):**
-- `index.html` → App pública (chat)
-- `admin/index.html` → App administrativa (panel admin con JWT)
+**Rutas (React Router, SPA):**
+- `/` → Chat público
+- `/admin` → Dashboard administrativo (JWT auth)
+- `/admin/sync` → Sincronización manual
+- `/admin/secrets` → Gestión de configuración
 
-**Estado actual:** Los clientes HTTP (`clienteRag.ts`, `clienteAdministrativo.ts`) operan contra **mocks configurables**. La URL del backend real está definida como placeholder en `configuracionClientes.ts` y debe actualizarse a la URL de API Gateway cuando se conecte al backend.
+**Despliegue:**
+- **URL:** https://d21wzophkkd453.cloudfront.net
+- **Hosting:** S3 (`unal-chatbot-frontend`) + CloudFront (`E2ONKBYNJOWVHT`)
+- **CI/CD:** GitHub Actions con OIDC (push a `main` en `frontend/**` → deploy automático)
+- **Cache:** Assets hasheados con `immutable`, `index.html` con `no-cache`
 
 ### Comandos del frontend
 
@@ -242,6 +249,11 @@ aws sqs get-queue-attributes \
 chatbot-universitario/
 ├── README.md                    ← este archivo
 ├── .env.example                 ← variables de entorno para desarrollo local
+├── .github/
+│   └── workflows/
+│       └── deploy-frontend.yml  ← CI/CD: deploy automático del frontend
+├── scripts/
+│   └── deploy-frontend.sh       ← deploy manual (fallback)
 ├── docs/                        ← documentación técnica detallada
 │   ├── 1. README - Visión General del Proyecto.md
 │   ├── 2. Arquitectura Técnica.md
@@ -256,10 +268,12 @@ chatbot-universitario/
 │   └── aws_architecture_report.md
 └── frontend/                    ← código fuente del frontend
     ├── src/
-    │   ├── public/              ← app pública (chat)
-    │   ├── admin/               ← app administrativa
-    │   └── shared/              ← clientes HTTP, modelos, utilidades
-    ├── admin/index.html
+    │   ├── pages/               ← páginas (ChatPage, admin/)
+    │   ├── components/          ← componentes UI
+    │   ├── api/                 ← clientes HTTP
+    │   ├── context/             ← React contexts (Auth, Theme)
+    │   ├── hooks/               ← custom hooks
+    │   └── utils/               ← utilidades
     ├── index.html
     ├── vite.config.ts
     └── package.json
@@ -271,10 +285,8 @@ chatbot-universitario/
 
 ## Pendientes
 
-1. **Conectar frontend al backend real** — Actualizar `frontend/src/shared/configuracionClientes.ts` con la URL de API Gateway (`https://rc3anltmu1.execute-api.us-east-1.amazonaws.com/prod`)
-2. **Desplegar frontend** — GitHub Pages o hosting estático
-3. **Eliminar `unal-chatbot-diag`** — función de diagnóstico, ya no necesaria
-4. **Mejorar web scraping** — unal.edu.co bloquea IPs de AWS (403); considerar proxy o ejecución desde IP residencial
+1. **Eliminar `unal-chatbot-diag`** — función de diagnóstico, ya no necesaria
+2. **Mejorar web scraping** — unal.edu.co bloquea IPs de AWS (403); considerar proxy o ejecución desde IP residencial
 
 ---
 
@@ -286,6 +298,6 @@ Proyecto desarrollado por dos integrantes (Camilo y Yony). La cuenta AWS pertene
 
 ## Última verificación AWS
 
-**Fecha:** 25 de julio de 2026
+**Fecha:** 27 de julio de 2026
 
 Todos los recursos confirmados activos y funcionales en us-east-1.
