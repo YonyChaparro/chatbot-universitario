@@ -1,6 +1,7 @@
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { ChatMessage } from '../../types/chat'
+import { Auri } from '../ui/Auri'
 
 interface MessageBubbleProps {
   message: ChatMessage
@@ -11,7 +12,10 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   if (message.status === 'sending') {
     return (
-      <div className="flex justify-start animate-rise">
+      <div className="flex justify-start items-end gap-2.5 animate-rise">
+        <div className="flex-shrink-0 mb-1">
+          <Auri pose="thinking" size={72} />
+        </div>
         <div
           className="px-5 py-4 rounded-[22px_22px_22px_6px]"
           style={{
@@ -33,7 +37,10 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   if (message.status === 'error') {
     return (
-      <div className="flex justify-start animate-rise">
+      <div className="flex justify-start items-end gap-2.5 animate-rise">
+        <div className="flex-shrink-0 mb-1">
+          <Auri pose="error" size={72} />
+        </div>
         <div className="max-w-[82%] px-5 py-4 rounded-[22px_22px_22px_6px] glass-card">
           <p className="text-sm text-[var(--color-error)]">
             {message.errorMessage ?? 'Hubo un problema procesando tu pregunta.'}
@@ -50,8 +57,6 @@ export function MessageBubble({ message }: MessageBubbleProps) {
           className="max-w-[80%] px-[18px] py-[13px] rounded-[22px_22px_6px_22px] text-white text-[15.5px] leading-relaxed whitespace-pre-wrap"
           style={{
             background: 'linear-gradient(120deg, #2f6bff, #7c3aed, #22d3ee)',
-            backgroundSize: '200% 100%',
-            animation: 'flow 8s linear infinite',
             boxShadow: '0 10px 30px rgba(47, 107, 255, 0.3)',
           }}
         >
@@ -63,9 +68,12 @@ export function MessageBubble({ message }: MessageBubbleProps) {
 
   // Assistant message
   return (
-    <div className="flex justify-start animate-rise">
+    <div className="flex justify-start items-end gap-2.5 animate-rise">
+      <div className="flex-shrink-0 mb-1">
+        <Auri pose="idle" size={72} />
+      </div>
       <div
-        className="max-w-[88%] px-6 py-5 rounded-[22px_22px_22px_6px]"
+        className="max-w-[82%] px-6 py-5 rounded-[22px_22px_22px_6px]"
         style={{
           background: 'linear-gradient(var(--color-glass), var(--color-glass)) padding-box, linear-gradient(120deg, #2f6bff, #7c3aed, #22d3ee) border-box',
           border: '1px solid transparent',

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from 'react'
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
 import SpecularButton from '../ui/SpecularButton'
+import { useSpeechRecognition } from '../../hooks/useSpeechRecognition'
 
 interface ChatInputProps {
   onSend: (text: string) => void
@@ -182,12 +183,26 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   const [value, setValue] = useState('')
   const containerRef = useRef<HTMLDivElement>(null)
   const fxRef = useSpecularBorder(containerRef)
+  const { isSupported, isListening, transcript, interimTranscript, error, start, stop, reset } = useSpeechRecognition()
+  const baseValueRef = useRef('')
+
+  // When user starts listening, capture the current textarea value as the base
+  // transcript and interimTranscript are the speech results (complete state, not deltas)
+  // The displayed value is: baseValue + transcript + interimTranscript
+  useEffect(() => {
+    if (isListening || transcript || interimTranscript) {
+      setValue(baseValueRef.current + transcript + interimTranscript)
+    }
+  }, [transcript, interimTranscript, isListening])
 
   const handleSubmit = () => {
     const text = value.trim()
     if (!text || disabled) return
+    if (isListening) stop()
     onSend(text)
     setValue('')
+    baseValueRef.current = ''
+    reset()
   }
 
   const handleKeyDown = (e: KeyboardEvent) => {
@@ -197,8 +212,28 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
     }
   }
 
+  const toggleMic = () => {
+    if (isListening) {
+      stop()
+      // After stopping, the final transcript is set; merge it into the base for future edits
+      baseValueRef.current = baseValueRef.current + transcript
+      reset()
+    } else {
+      // Capture current textarea content as the base before starting
+      baseValueRef.current = value
+      start()
+    }
+  }
+
   return (
     <div className="max-w-[820px] mx-auto">
+      {/* Error feedback */}
+      {error && (
+        <div className="mb-2 px-4 py-2 rounded-xl text-sm text-red-400 bg-red-500/10 border border-red-500/20 text-center">
+          {error}
+        </div>
+      )}
+
       <div
         ref={containerRef}
         className="relative flex items-end gap-3 px-5 py-2.5 pr-2.5 rounded-[26px]"
@@ -224,11 +259,45 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
           onChange={e => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
-          placeholder="Escribe tu pregunta..."
+          placeholder={isListening ? 'Escuchando...' : 'Escribe tu pregunta...'}
           rows={1}
           className="relative z-10 flex-1 resize-none border-none outline-none bg-transparent text-[var(--color-text)] text-base leading-relaxed py-2.5 max-h-[120px] placeholder:text-[var(--color-text-faint)] disabled:opacity-50"
           aria-label="Escribe tu pregunta"
         />
+
+        {/* Mic button — only shown if browser supports Web Speech API */}
+        {isSupported && (
+          <button
+            type="button"
+            onClick={toggleMic}
+            disabled={disabled}
+            className="relative z-10 w-9 h-9 flex items-center justify-center rounded-full transition-all disabled:opacity-40 cursor-pointer"
+            style={{
+              color: isListening ? '#ef4444' : 'var(--color-text-muted)',
+              background: isListening ? 'rgba(239, 68, 68, 0.12)' : 'transparent',
+              animation: isListening ? 'pulse-mic 1.5s ease-in-out infinite' : 'none',
+            }}
+            aria-label={isListening ? 'Detener grabación de voz' : 'Iniciar grabación de voz'}
+            title={isListening ? 'Detener' : 'Hablar'}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+            </svg>
+            {isListening && (
+              <span
+                className="absolute inset-0 rounded-full"
+                style={{
+                  border: '2px solid rgba(239, 68, 68, 0.4)',
+                  animation: 'pulse-mic 1.5s ease-in-out infinite',
+                }}
+                aria-hidden="true"
+              />
+            )}
+          </button>
+        )}
+
         <div className="relative z-10">
           <SpecularButton
             size="sm"

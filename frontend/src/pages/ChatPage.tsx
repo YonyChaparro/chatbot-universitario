@@ -5,6 +5,7 @@ import { useTheme } from '../context/ThemeContext'
 import { MessageBubble } from '../components/chat/MessageBubble'
 import { ChatInput } from '../components/chat/ChatInput'
 import type { CardNavItem } from '../components/ui/CardNav'
+import { Auri } from '../components/ui/Auri'
 import Aurora from '../components/ui/Aurora'
 import MeshGradient from '../components/ui/MeshGradient'
 
@@ -124,18 +125,13 @@ function WelcomeMessage({ onSuggestion }: { onSuggestion: (text: string) => void
 
   return (
     <div className="text-center py-12 animate-rise">
-      <div className="w-[92px] h-[92px] mx-auto mb-6 rounded-[26px] glass-card flex items-center justify-center animate-floaty">
-        <div className="w-[52px] h-[52px] rounded-2xl gradient-accent flex items-center justify-center">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 3l1.9 4.8L18.7 9.7 13.9 11.6 12 16.4 10.1 11.6 5.3 9.7 10.1 7.8z" />
-            <path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-          </svg>
-        </div>
+      <div className="mx-auto mb-4">
+        <Auri pose="happy" size={160} />
       </div>
 
-      <h2 className="text-[34px] font-semibold text-[var(--color-text)] mb-3 tracking-[-0.5px]" style={{ fontFamily: 'var(--font-display)' }}>¡Hola!</h2>
+      <h2 className="text-[34px] font-semibold text-[var(--color-text)] mb-3 tracking-[-0.5px]" style={{ fontFamily: 'var(--font-display)' }}>¡Hola! Soy Auri</h2>
       <p className="text-[17px] text-[var(--color-text-muted)] max-w-[520px] mx-auto leading-relaxed" style={{ textWrap: 'pretty' as any }}>
-        Soy el asistente de la Universidad Nacional de Colombia. Pregúntame sobre convocatorias de estudiantes auxiliares, monitores, becarios o información general de la UNAL.
+        Tu asistente de la Universidad Nacional de Colombia. Pregúntame sobre convocatorias de estudiantes auxiliares, monitores, becarios o información general de la UNAL.
       </p>
 
       <div className="mt-7 flex flex-wrap justify-center gap-2.5">

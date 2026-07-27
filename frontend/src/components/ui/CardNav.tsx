@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { gsap } from 'gsap'
 import './CardNav.css'
+import { Auri } from './Auri'
 
 type CardNavLink = {
   label: string
@@ -179,8 +180,10 @@ export default function CardNav({
           </div>
 
           <div className="logo-container">
-            <div className="card-nav-logo gradient-accent gradient-glow">UN</div>
-            <span className="card-nav-title">Asistente UNAL</span>
+            <div className="card-nav-logo" style={{ background: 'none', boxShadow: 'none', padding: 0 }}>
+              <Auri pose="idle" size={36} />
+            </div>
+            <span className="card-nav-title">Auri</span>
           </div>
 
           <div className="card-nav-right">

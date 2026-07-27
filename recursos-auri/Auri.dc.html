@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@keyframes auri-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes auri-shadow { 0%,100% { transform: scaleX(1); opacity:.5; } 50% { transform: scaleX(.82); opacity:.32; } }
+@keyframes auri-blink { 0%,90%,100% { transform: scaleY(1); } 94% { transform: scaleY(.08); } }
+@keyframes auri-tassel { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+@keyframes auri-glow { 0%,100% { opacity:.55; } 50% { opacity:.95; } }
+@keyframes auri-dot { 0%,80%,100% { opacity:.2; transform: translateY(0);} 40% { opacity:1; transform: translateY(-4px);} }
+@keyframes auri-tilt { 0%,100% { transform: rotate(-3deg);} 50% { transform: rotate(3deg);} }
+@keyframes auri-shake { 0%,100% { transform: translateX(0);} 20% { transform: translateX(-3px);} 40% { transform: translateX(3px);} 60% { transform: translateX(-2px);} 80% { transform: translateX(2px);} }
+@keyframes auri-conf { 0% { transform: translateY(-6px) rotate(0); opacity:0;} 15% { opacity:1;} 100% { transform: translateY(60px) rotate(320deg); opacity:0;} }
+@keyframes auri-bounce { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-12px);} }
+</style>
+</helmet>
+<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">
+<svg viewBox="0 0 240 275" width="100%" height="100%" style="overflow:visible;{{ svgStyle }}" aria-label="Auri">
+  <defs>
+    <linearGradient id="auriRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f6bff"></stop>
+      <stop offset="0.5" stop-color="#7c3aed"></stop>
+      <stop offset="1" stop-color="#22d3ee"></stop>
+    </linearGradient>
+    <linearGradient id="auriGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.26"></stop>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"></stop>
+    </linearGradient>
+    <radialGradient id="auriScreen" cx="0.5" cy="0.32" r="0.95">
+      <stop offset="0" stop-color="#141a3d"></stop>
+      <stop offset="1" stop-color="#05060f"></stop>
+    </radialGradient>
+    <radialGradient id="auriEye" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#dffcff"></stop>
+      <stop offset="0.45" stop-color="#38dbef"></stop>
+      <stop offset="1" stop-color="#2f6bff"></stop>
+    </radialGradient>
+    <radialGradient id="auriHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c3aed" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"></stop>
+    </radialGradient>
+    <radialGradient id="auriAmber" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5b23d" stop-opacity="0.5"></stop>
+      <stop offset="1" stop-color="#f5b23d" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="120" cy="258" rx="66" ry="12" fill="#05060f" opacity="0.5" style="transform-origin:120px 258px;animation:auri-shadow 5.5s ease-in-out infinite"></ellipse>
+
+  <!-- error amber aura -->
+  <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+    <circle cx="120" cy="150" r="118" fill="url(#auriAmber)"></circle>
+  </sc-if>
+  <sc-if value="{{ notError }}" hint-placeholder-val="{{ true }}">
+    <circle cx="120" cy="150" r="118" fill="url(#auriHalo)" style="animation:auri-glow 4s ease-in-out infinite"></circle>
+  </sc-if>
+
+  <g style="{{ bodyAnim }}">
+    <!-- graduation cap (UNAL wink) -->
+    <g style="transform-origin:120px 42px">
+      <polygon points="120,20 160,40 120,60 80,40" fill="url(#auriRim)"></polygon>
+      <polygon points="120,20 160,40 120,60 80,40" fill="#ffffff" opacity="0.12"></polygon>
+      <path d="M100,50 L140,50 L134,70 Q120,76 106,70 Z" fill="#1a1f45"></path>
+      <circle cx="120" cy="40" r="4" fill="#ffd77a"></circle>
+      <g style="transform-origin:120px 40px;animation:auri-tassel 3.2s ease-in-out infinite">
+        <path d="M120,40 C150,44 160,52 160,66" stroke="#ffd77a" stroke-width="2.4" fill="none"></path>
+        <circle cx="160" cy="70" r="5" fill="#ffd77a"></circle>
+        <circle cx="160" cy="70" r="5" fill="#ffffff" opacity="0.25"></circle>
+      </g>
+    </g>
+
+    <!-- side ears -->
+    <rect x="34" y="128" width="14" height="46" rx="7" fill="url(#auriRim)"></rect>
+    <rect x="192" y="128" width="14" height="46" rx="7" fill="url(#auriRim)"></rect>
+
+    <!-- body -->
+    <rect x="48" y="66" width="144" height="146" rx="46" fill="url(#auriRim)"></rect>
+    <rect x="52" y="70" width="136" height="138" rx="42" fill="url(#auriGlass)"></rect>
+    <rect x="52" y="70" width="136" height="138" rx="42" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"></rect>
+    <path d="M70,78 Q120,72 170,78" stroke="#ffffff" stroke-opacity="0.5" stroke-width="3" fill="none" stroke-linecap="round"></path>
+
+    <!-- face screen -->
+    <rect x="64" y="92" width="112" height="92" rx="34" fill="url(#auriScreen)"></rect>
+    <rect x="64" y="92" width="112" height="92" rx="34" fill="none" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="1.5"></rect>
+
+    <!-- ══ FACE: IDLE ══ -->
+    <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ true }}">
+      <g style="transform-origin:120px 132px;animation:auri-blink 4.4s ease-in-out infinite">
+        <circle cx="101" cy="132" r="13" fill="url(#auriEye)"></circle>
+        <circle cx="139" cy="132" r="13" fill="url(#auriEye)"></circle>
+        <circle cx="97" cy="127" r="4" fill="#ffffff" opacity="0.9"></circle>
+        <circle cx="135" cy="127" r="4" fill="#ffffff" opacity="0.9"></circle>
+      </g>
+      <path d="M104,158 Q120,169 136,158" stroke="#38dbef" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+
+    <!-- ══ FACE: THINKING ══ -->
+    <sc-if value="{{ isThinking }}" hint-placeholder-val="{{ false }}">
+      <circle cx="102" cy="126" r="10" fill="url(#auriEye)"></circle>
+      <circle cx="138" cy="126" r="10" fill="url(#auriEye)"></circle>
+      <circle cx="105" cy="122" r="3.4" fill="#ffffff"></circle>
+      <circle cx="141" cy="122" r="3.4" fill="#ffffff"></circle>
+      <path d="M110,160 L130,160" stroke="#38dbef" stroke-width="4" fill="none" stroke-linecap="round"></path>
+    </sc-if>
+
+    <!-- ══ FACE: HAPPY ══ -->
+    <sc-if value="{{ isHappy }}" hint-placeholder-val="{{ false }}">
+      <path d="M90,132 Q101,120 112,132" stroke="#38dbef" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path d="M128,132 Q139,120 150,132" stroke="#38dbef" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path d="M100,150 Q120,172 140,150 Z" fill="#38dbef" opacity="0.9"></path>
+      <ellipse cx="88" cy="150" rx="8" ry="5" fill="#ff7ac8" opacity="0.45"></ellipse>
+      <ellipse cx="152" cy="150" rx="8" ry="5" fill="#ff7ac8" opacity="0.45"></ellipse>
+    </sc-if>
+
+    <!-- ══ FACE: ERROR ══ -->
+    <sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+      <path d="M92,124 L110,140 M110,124 L92,140" stroke="#f5b23d" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+      <path d="M130,124 L148,140 M148,124 L130,140" stroke="#f5b23d" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+      <path d="M104,164 Q112,156 120,164 T136,164" stroke="#f5b23d" stroke-width="4" fill="none" stroke-linecap="round"></path>
+      <path d="M170,116 q5,9 0,14 q-5,-5 0,-14 Z" fill="#38dbef"></path>
+    </sc-if>
+
+    <!-- ══ FACE: CELEBRATING ══ -->
+    <sc-if value="{{ isCele }}" hint-placeholder-val="{{ false }}">
+      <path d="M90,130 Q101,118 112,130" stroke="#38dbef" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path d="M128,130 Q139,118 150,130" stroke="#38dbef" stroke-width="5" fill="none" stroke-linecap="round"></path>
+      <path d="M98,146 Q120,176 142,146 Z" fill="#38dbef"></path>
+      <path d="M104,162 Q120,172 136,162" fill="#ff7ac8"></path>
+    </sc-if>
+
+    <!-- hands (raised when celebrating) -->
+    <sc-if value="{{ notCele }}" hint-placeholder-val="{{ true }}">
+      <circle cx="52" cy="196" r="13" fill="url(#auriRim)"></circle>
+      <circle cx="188" cy="196" r="13" fill="url(#auriRim)"></circle>
+    </sc-if>
+    <sc-if value="{{ isCele }}" hint-placeholder-val="{{ false }}">
+      <circle cx="44" cy="120" r="13" fill="url(#auriRim)" style="transform-origin:44px 120px;animation:auri-bounce 0.9s ease-in-out infinite"></circle>
+      <circle cx="196" cy="120" r="13" fill="url(#auriRim)" style="transform-origin:196px 120px;animation:auri-bounce 0.9s ease-in-out infinite .2s"></circle>
+    </sc-if>
+  </g>
+
+  <!-- thinking dots -->
+  <sc-if value="{{ isThinking }}" hint-placeholder-val="{{ false }}">
+    <g>
+      <circle cx="176" cy="70" r="5" fill="#38dbef" style="animation:auri-dot 1.3s ease-in-out infinite"></circle>
+      <circle cx="192" cy="62" r="6" fill="#7c3aed" style="animation:auri-dot 1.3s ease-in-out infinite .18s"></circle>
+      <circle cx="210" cy="52" r="7" fill="#2f6bff" style="animation:auri-dot 1.3s ease-in-out infinite .36s"></circle>
+    </g>
+  </sc-if>
+
+  <!-- confetti -->
+  <sc-if value="{{ isCele }}" hint-placeholder-val="{{ false }}">
+    <g>
+      <rect x="60" y="40" width="7" height="7" rx="1.5" fill="#38dbef" style="transform-origin:center;animation:auri-conf 1.8s linear infinite"></rect>
+      <rect x="120" y="30" width="7" height="7" rx="1.5" fill="#ffd77a" style="transform-origin:center;animation:auri-conf 2.1s linear infinite .3s"></rect>
+      <rect x="176" y="42" width="7" height="7" rx="1.5" fill="#ff7ac8" style="transform-origin:center;animation:auri-conf 1.6s linear infinite .6s"></rect>
+      <rect x="92" y="34" width="6" height="6" rx="1.5" fill="#7c3aed" style="transform-origin:center;animation:auri-conf 2s linear infinite .9s"></rect>
+      <rect x="150" y="36" width="6" height="6" rx="1.5" fill="#2f6bff" style="transform-origin:center;animation:auri-conf 1.9s linear infinite 1.2s"></rect>
+    </g>
+  </sc-if>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:260,&quot;height&quot;:300},&quot;pose&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;idle&quot;,&quot;thinking&quot;,&quot;happy&quot;,&quot;error&quot;,&quot;celebrating&quot;],&quot;default&quot;:&quot;idle&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props.pose || 'idle';
+    const bodyAnim = p === 'thinking'
+      ? 'transform-origin:120px 200px;animation:auri-tilt 3s ease-in-out infinite'
+      : p === 'error'
+      ? 'transform-origin:120px 140px;animation:auri-shake 0.5s ease-in-out infinite'
+      : 'transform-origin:120px 140px;animation:auri-float 5.5s ease-in-out infinite';
+    return {
+      isIdle: p === 'idle',
+      isThinking: p === 'thinking',
+      isHappy: p === 'happy',
+      isError: p === 'error',
+      isCele: p === 'celebrating',
+      notCele: p !== 'celebrating',
+      notError: p !== 'error',
+      bodyAnim,
+      svgStyle: ''
+    };
+  }
+}
+</script>
+</body>
+</html>
