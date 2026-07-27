@@ -19,6 +19,7 @@
   position: relative;
   overflow: hidden;
   will-change: height;
+  background: var(--color-glass-strong);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
 }
