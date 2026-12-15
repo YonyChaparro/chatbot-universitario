@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Renderer, Program, Mesh, Color, Triangle } from 'ogl';
+import { Program, Mesh, Color, Triangle } from 'ogl';
+import { createOglRenderer } from '../../utils/ogl';
 
 const VERT = `#version 300 es
 in vec2 position;
@@ -126,11 +127,13 @@ export default function Aurora(props: AuroraProps) {
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
+    const renderer = createOglRenderer({
       alpha: true,
       premultipliedAlpha: true,
       antialias: true
     });
+    // No WebGL: keep the plain background color.
+    if (!renderer) return;
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
@@ -139,7 +142,7 @@ export default function Aurora(props: AuroraProps) {
 
     let program: Program | undefined;
 
-    function resize() {
+    const resize = () => {
       if (!ctn) return;
       const width = ctn.offsetWidth;
       const height = ctn.offsetHeight;
@@ -147,7 +150,7 @@ export default function Aurora(props: AuroraProps) {
       if (program) {
         program.uniforms.uResolution.value = [width, height];
       }
-    }
+    };
     window.addEventListener('resize', resize);
 
     const geometry = new Triangle(gl);

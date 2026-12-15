@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from 'react'
-import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
+import { Program, Mesh, Triangle, Color } from 'ogl'
+import { createOglRenderer } from '../../utils/ogl'
 import SpecularButton from '../ui/SpecularButton'
 import { useSpeechRecognition } from '../../hooks/useSpeechRecognition'
 
@@ -67,7 +68,9 @@ function useSpecularBorder(containerRef: React.RefObject<HTMLDivElement | null>)
     if (!container || !fx) return
 
     const dpr = window.devicePixelRatio || 1
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr })
+    const renderer = createOglRenderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr })
+    // No WebGL: the input keeps working without its glow effect.
+    if (!renderer) return
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
     gl.enable(gl.BLEND)

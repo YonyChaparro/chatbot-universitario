@@ -1,5 +1,6 @@
 import { useRef, useEffect, type CSSProperties, type ReactNode, type MouseEventHandler } from 'react'
-import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
+import { Program, Mesh, Triangle, Color } from 'ogl'
+import { createOglRenderer } from '../../utils/ogl'
 import './SpecularButton.css'
 
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -137,7 +138,9 @@ export default function SpecularButton({
     if (!btn || !fx) return
 
     const dpr = window.devicePixelRatio || 1
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr })
+    const renderer = createOglRenderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr })
+    // No WebGL: the button keeps working without its specular effect.
+    if (!renderer) return
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
     gl.enable(gl.BLEND)

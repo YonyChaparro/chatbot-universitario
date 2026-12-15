@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext'
 import { MessageBubble } from '../components/chat/MessageBubble'
 import { ChatInput } from '../components/chat/ChatInput'
 import type { CardNavItem } from '../components/ui/CardNav'
-import { Auri } from '../components/ui/Auri'
+import { AuriHero } from '../components/ui/AuriHero'
 import Aurora from '../components/ui/Aurora'
 import MeshGradient from '../components/ui/MeshGradient'
 import GradualBlur from '../components/ui/GradualBlur'
@@ -174,7 +174,7 @@ function WelcomeMessage({ onSuggestion }: { onSuggestion: (text: string) => void
   return (
     <div className="text-center py-12 animate-rise">
       <div className="flex justify-center mb-4">
-        <Auri pose="happy" size={160} />
+        <AuriHero size={160} />
       </div>
 
       <h2 className="text-[34px] font-semibold mb-3 tracking-[-0.5px]" style={{ fontFamily: 'var(--font-display)' }}>
