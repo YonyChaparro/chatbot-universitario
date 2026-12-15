@@ -3,6 +3,7 @@ import remarkGfm from 'remark-gfm'
 import type { ChatMessage } from '../../types/chat'
 import { normalizeSources } from '../../utils/chat'
 import { Auri } from '../ui/Auri'
+import FadeContent from '../ui/FadeContent'
 
 interface MessageBubbleProps {
   message: ChatMessage
@@ -18,7 +19,7 @@ export function MessageBubble({ message, onRetry, retryDisabled = false }: Messa
 
   if (message.status === 'sending') {
     return (
-      <div className="flex justify-start items-start gap-3 animate-rise">
+      <div className="flex justify-start items-start gap-3">
         <div className="flex-shrink-0">
           <Auri pose="thinking" size={AVATAR_SIZE} />
         </div>
@@ -38,7 +39,7 @@ export function MessageBubble({ message, onRetry, retryDisabled = false }: Messa
 
   if (message.status === 'error') {
     return (
-      <div className="flex justify-start items-start gap-3 animate-rise">
+      <div className="flex justify-start items-start gap-3">
         <div className="flex-shrink-0">
           <Auri pose="error" size={AVATAR_SIZE} />
         </div>
@@ -58,7 +59,7 @@ export function MessageBubble({ message, onRetry, retryDisabled = false }: Messa
 
   if (isUser) {
     return (
-      <div className="flex justify-end animate-rise">
+      <div className="flex justify-end">
         <div
           className="max-w-[80%] px-[18px] py-[13px] rounded-[22px_22px_6px_22px] text-white text-[15.5px] leading-relaxed whitespace-pre-wrap"
           style={{
@@ -75,7 +76,7 @@ export function MessageBubble({ message, onRetry, retryDisabled = false }: Messa
   // Assistant message
   const sources = normalizeSources(message.sources)
   return (
-    <div className="flex justify-start items-start gap-3 animate-rise">
+    <div className="flex justify-start items-start gap-3">
       <div className="flex-shrink-0">
         <Auri pose="idle" size={AVATAR_SIZE} />
       </div>
@@ -85,14 +86,21 @@ export function MessageBubble({ message, onRetry, retryDisabled = false }: Messa
         </div>
 
         {sources.length > 0 && (
-          <div className="mt-3 pt-3 flex flex-wrap items-center gap-2" style={{ borderTop: '1px solid var(--color-glass-border)' }}>
+          <FadeContent
+           
+            effect="fade"
+            stagger={0.06}
+            duration={0.4}
+            className="mt-3 pt-3 flex flex-wrap items-center gap-2"
+            style={{ borderTop: '1px solid var(--color-glass-border)' }}
+          >
             <span className="text-xs text-[var(--color-bubble-muted)]">Fuentes:</span>
             {sources.map(label => (
               <span key={label} className="source-chip">
                 {label}
               </span>
             ))}
-          </div>
+          </FadeContent>
         )}
       </div>
     </div>

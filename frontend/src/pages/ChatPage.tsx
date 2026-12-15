@@ -1,4 +1,4 @@
-import { useRef, useEffect, useCallback, lazy, Suspense } from 'react'
+import { useRef, useEffect, useCallback, lazy, Suspense, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import { useChat } from '../hooks/useChat'
 import { useTheme } from '../context/ThemeContext'
@@ -8,6 +8,10 @@ import type { CardNavItem } from '../components/ui/CardNav'
 import { Auri } from '../components/ui/Auri'
 import Aurora from '../components/ui/Aurora'
 import MeshGradient from '../components/ui/MeshGradient'
+import GradualBlur from '../components/ui/GradualBlur'
+import FadeContent from '../components/ui/FadeContent'
+import SpotlightCard from '../components/ui/SpotlightCard'
+import GradientText from '../components/ui/GradientText'
 
 const CardNav = lazy(() => import('../components/ui/CardNav'))
 
@@ -92,20 +96,10 @@ export function ChatPage() {
         )}
       </div>
 
-      {/* Header scrim: blurs messages that scroll under the floating nav. The blur and a
-          light tint both fade out toward the bottom, so the Aurora/MeshGradient background
-          stays visible behind the header with no flat band. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[104px] pointer-events-none z-[15]"
-        style={{
-          background: 'linear-gradient(to bottom, color-mix(in srgb, var(--color-bg) 30%, transparent), transparent)',
-          backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
-          maskImage: 'linear-gradient(to bottom, black 35%, transparent)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent)',
-        }}
-      />
+      {/* Header blur: messages that scroll under the floating nav are blurred, strongest at the
+          top edge and fading to nothing at 104px. No tint, so the Aurora/MeshGradient stays
+          visible. Below the CardNav (z-99) and above the messages (z-10). */}
+      <GradualBlur position="top" height="104px" strength={1} layers={8} zIndex={15} />
 
       {/* CardNav */}
       <Suspense fallback={null}>
@@ -132,11 +126,13 @@ export function ChatPage() {
               }}
               className="scroll-mt-28"
             >
-              <MessageBubble
-                message={msg}
-                onRetry={msg.status === 'error' ? () => retryMessage(msg.id) : undefined}
-                retryDisabled={isLoading}
-              />
+              <FadeContent effect="fade" blur={4} duration={0.6} ease="power2.out">
+                <MessageBubble
+                  message={msg}
+                  onRetry={msg.status === 'error' ? () => retryMessage(msg.id) : undefined}
+                  retryDisabled={isLoading}
+                />
+              </FadeContent>
             </div>
           ))}
         </div>
@@ -150,7 +146,25 @@ export function ChatPage() {
   )
 }
 
+// Greeting gradients per theme. Each stop keeps at least 3:1 (WCAG AA for large text; the
+// heading is 34px) against the plain background and against the Aurora or mesh blobs blended
+// into it. Worst case measured: dark 3.23:1, light 3.93:1.
+const GREETING_COLORS = {
+  dark: ['#93c5fd', '#c4b5fd', '#67e8f9'],
+  light: ['#1e40af', '#4c1d95', '#065a6b'],
+} as const
+
+const SPOTLIGHT_COLOR = { dark: '#22d3ee', light: '#4f8cff' } as const
+
+// Opaque bubble surface keeps suggestion text at AA over the Aurora or the mesh gradient.
+const SUGGESTION_CARD_STYLE = {
+  '--spotlight-card-surface': 'var(--color-bubble)',
+  '--spotlight-card-border': 'var(--color-chip-border)',
+} as CSSProperties
+
 function WelcomeMessage({ onSuggestion }: { onSuggestion: (text: string) => void }) {
+  const { isDark } = useTheme()
+  const theme = isDark ? 'dark' : 'light'
   const suggestions = [
     '¿Qué convocatorias hay para Ingeniería?',
     '¿Cuánto pagan los auxiliares?',
@@ -163,26 +177,31 @@ function WelcomeMessage({ onSuggestion }: { onSuggestion: (text: string) => void
         <Auri pose="happy" size={160} />
       </div>
 
-      <h2 className="text-[34px] font-semibold text-[var(--color-text)] mb-3 tracking-[-0.5px]" style={{ fontFamily: 'var(--font-display)' }}>¡Hola! Soy Auri</h2>
+      <h2 className="text-[34px] font-semibold mb-3 tracking-[-0.5px]" style={{ fontFamily: 'var(--font-display)' }}>
+        <GradientText colors={[...GREETING_COLORS[theme]]} animationSpeed={6}>¡Hola! Soy Auri</GradientText>
+      </h2>
       <p className="text-[17px] text-[var(--color-text-muted)] max-w-[520px] mx-auto leading-relaxed" style={{ textWrap: 'pretty' as any }}>
         Tu asistente de la Universidad Nacional de Colombia. Pregúntame sobre convocatorias de estudiantes auxiliares, monitores, becarios o información general de la UNAL.
       </p>
 
-      <div className="mt-7 flex flex-wrap justify-center gap-2.5">
+      <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-[760px] mx-auto">
         {suggestions.map(s => (
-          <button
+          <SpotlightCard
             key={s}
-            onClick={() => onSuggestion(s)}
-            className="px-[18px] py-[11px] rounded-full text-sm text-[var(--color-text-muted)] font-medium cursor-pointer transition-all hover:text-white hover:-translate-y-0.5"
-            style={{
-              background: 'var(--color-glass)',
-              border: '1px solid var(--color-glass-border)',
-              backdropFilter: 'blur(14px)',
-              WebkitBackdropFilter: 'blur(14px)',
-            }}
+            theme={theme}
+            spotlightColor={SPOTLIGHT_COLOR[theme]}
+            spotlightSize={220}
+            className="p-0! motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+            style={SUGGESTION_CARD_STYLE}
           >
-            {s}
-          </button>
+            <button
+              type="button"
+              onClick={() => onSuggestion(s)}
+              className="w-full h-full px-5 py-4 text-[15px] font-medium leading-snug text-center text-[var(--color-bubble-text)] cursor-pointer rounded-[inherit] focus-visible:outline-none focus-visible:shadow-[inset_0_0_0_2px_var(--color-link)]"
+            >
+              {s}
+            </button>
+          </SpotlightCard>
         ))}
       </div>
     </div>
