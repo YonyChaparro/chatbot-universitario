@@ -92,6 +92,19 @@ export function ChatPage() {
         )}
       </div>
 
+      {/* Header scrim: blurs and tints messages that scroll under the floating nav. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[104px] pointer-events-none z-[15]"
+        style={{
+          background: 'linear-gradient(to bottom, color-mix(in srgb, var(--color-bg) 92%, transparent) 62%, transparent)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          maskImage: 'linear-gradient(to bottom, black 70%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent)',
+        }}
+      />
+
       {/* CardNav */}
       <Suspense fallback={null}>
         <CardNav
