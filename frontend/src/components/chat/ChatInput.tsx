@@ -226,7 +226,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
   }
 
   return (
-    <div className="max-w-[820px] mx-auto">
+    <div className="max-w-[960px] mx-auto">
       {/* Error feedback */}
       {error && (
         <div className="mb-2 px-4 py-2 rounded-xl text-sm text-red-400 bg-red-500/10 border border-red-500/20 text-center">
@@ -319,6 +319,7 @@ export function ChatInput({ onSend, disabled }: ChatInputProps) {
             disabled={disabled || !value.trim()}
             onClick={handleSubmit}
             type="button"
+            className="chat-send"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="22" y1="2" x2="11" y2="13" />

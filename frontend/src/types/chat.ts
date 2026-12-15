@@ -8,8 +8,16 @@ export interface ChatMessage {
   errorMessage?: string
 }
 
+/** One previous turn sent to the backend as conversation context. */
+export interface ChatTurn {
+  role: 'user' | 'assistant'
+  content: string
+}
+
 export interface ChatRequest {
   question: string
+  /** Optional. Older backends ignore it. */
+  history?: ChatTurn[]
 }
 
 export interface ChatResponse {

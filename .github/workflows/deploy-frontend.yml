@@ -48,7 +48,7 @@ jobs:
         run: npm run build
         working-directory: frontend
         env:
-          VITE_API_BASE_URL: https://rc3anltmu1.execute-api.us-east-1.amazonaws.com/prod
+          VITE_API_BASE_URL: https://auri-api.129.213.100.174.sslip.io
 
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4

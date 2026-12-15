@@ -5,7 +5,7 @@ set -euo pipefail
 
 DISTRIBUTION_ID="E2ONKBYNJOWVHT"
 S3_BUCKET="unal-chatbot-frontend"
-API_URL="https://rc3anltmu1.execute-api.us-east-1.amazonaws.com/prod"
+API_URL="https://auri-api.129.213.100.174.sslip.io"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 FRONTEND_DIR="$SCRIPT_DIR/../frontend"

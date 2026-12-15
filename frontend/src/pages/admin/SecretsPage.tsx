@@ -18,7 +18,7 @@ export function SecretsPage() {
     const result = await updateSecret({ name: name.trim(), value: value.trim() }, token)
     setLoading(false)
     if (result.ok) {
-      addToast(`Secret "${name}" actualizado correctamente`, 'success')
+      addToast(`Clave "${name}" actualizada correctamente`, 'success')
       setName('')
       setValue('')
     } else {
@@ -31,7 +31,7 @@ export function SecretsPage() {
     <div>
       <ToastContainer toasts={toasts} onRemove={removeToast} />
 
-      <h2 className="text-[26px] font-bold text-[var(--color-text)] mb-2 tracking-[-0.4px]" style={{ fontFamily: 'var(--font-display)' }}>Gestión de Secrets</h2>
+      <h2 className="text-[26px] font-bold text-[var(--color-text)] mb-2 tracking-[-0.4px]" style={{ fontFamily: 'var(--font-display)' }}>Gestión de claves</h2>
       <p className="text-base text-[var(--color-text-muted)] mb-6 leading-relaxed">
         Actualiza el valor de un parámetro en AWS SSM Parameter Store.
       </p>
@@ -58,7 +58,7 @@ export function SecretsPage() {
         />
 
         <button type="submit" disabled={loading || !name.trim() || !value.trim()} className="btn-gradient px-[26px] py-3 text-[15px]">
-          {loading ? 'Actualizando...' : 'Actualizar secret'}
+          {loading ? 'Actualizando...' : 'Actualizar clave'}
         </button>
       </form>
     </div>

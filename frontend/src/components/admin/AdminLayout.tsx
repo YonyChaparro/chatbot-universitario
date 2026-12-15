@@ -8,7 +8,7 @@ import MeshGradient from '../ui/MeshGradient'
 const navItems = [
   { to: '/admin', label: 'Estado', end: true },
   { to: '/admin/sync', label: 'Sync', end: false },
-  { to: '/admin/secrets', label: 'Secrets', end: false },
+  { to: '/admin/secrets', label: 'Claves', end: false },
 ]
 
 export function AdminLayout() {

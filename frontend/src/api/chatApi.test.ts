@@ -37,3 +37,26 @@ describe('askQuestion', () => {
     expect(result).toEqual({ ok: false, status: 400, error: "El campo 'question' es requerido" })
   })
 })
+
+describe('askQuestion with history', () => {
+  it('adds history to the body when there are previous turns', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ answer: 'ok', sources: [] }),
+    })
+    vi.stubGlobal('fetch', fetchMock)
+
+    const history = [
+      { role: 'user' as const, content: 'Hola' },
+      { role: 'assistant' as const, content: 'Hola, ¿en qué te ayudo?' },
+    ]
+    await askQuestion('¿Y para monitores?', history)
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/chat'),
+      expect.objectContaining({
+        body: JSON.stringify({ question: '¿Y para monitores?', history }),
+      })
+    )
+  })
+})

@@ -24,6 +24,17 @@ const DARK_VARS: Record<string, string> = {
   '--color-accent-2': '#7c3aed',
   '--color-accent-3': '#22d3ee',
   '--aurora-opacity': '0.62',
+  // Assistant bubble and its content. Dark bubble is opaque enough for AA text.
+  '--color-bubble': 'rgba(9,12,30,0.82)',
+  '--color-bubble-text': '#eef1fb',
+  '--color-bubble-muted': 'rgba(238,241,251,0.78)',
+  '--color-heading': '#ffffff',
+  '--color-link': '#67e8f9',
+  '--color-error-text': '#ff8a80',
+  '--color-chip-bg': 'rgba(34,211,238,0.12)',
+  '--color-chip-text': '#d6f7fd',
+  '--color-chip-border': 'rgba(34,211,238,0.35)',
+  '--color-nav-bg': 'rgba(12,15,34,0.80)',
 }
 
 const LIGHT_VARS: Record<string, string> = {
@@ -40,6 +51,16 @@ const LIGHT_VARS: Record<string, string> = {
   '--color-accent-2': '#9b6bff',
   '--color-accent-3': '#38dbef',
   '--aurora-opacity': '0.55',
+  '--color-bubble': 'rgba(255,255,255,0.92)',
+  '--color-bubble-text': '#0c1230',
+  '--color-bubble-muted': 'rgba(12,18,48,0.72)',
+  '--color-heading': '#0c1230',
+  '--color-link': '#1d4ed8',
+  '--color-error-text': '#b42318',
+  '--color-chip-bg': 'rgba(79,140,255,0.14)',
+  '--color-chip-text': '#1e3a8a',
+  '--color-chip-border': 'rgba(79,140,255,0.4)',
+  '--color-nav-bg': 'rgba(255,255,255,0.90)',
 }
 
 function applyTheme(theme: Theme) {

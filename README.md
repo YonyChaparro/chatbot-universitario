@@ -133,7 +133,7 @@ Las 6 API keys de Gemini operan en rotación round-robin automática (si una ret
 
 - **API:** `unal-chatbot-api` (REST, regional)
 - **Stage:** `prod`
-- **URL base:** `https://rc3anltmu1.execute-api.us-east-1.amazonaws.com/prod`
+- **URL base:** `https://auri-api.129.213.100.174.sslip.io`
 - **Endpoints:**
   - `POST /chat` → `unal-chatbot-chat-handler`
   - `ANY /admin/{proxy+}` → `unal-chatbot-admin-handler`
@@ -236,7 +236,7 @@ npm run lint       # linting
 ### Probar el chatbot
 
 ```bash
-curl -s -X POST "https://rc3anltmu1.execute-api.us-east-1.amazonaws.com/prod/chat" \
+curl -s -X POST "https://auri-api.129.213.100.174.sslip.io/chat" \
   -H "Content-Type: application/json" \
   -d '{"question":"¿Hay convocatorias abiertas para ingeniería de sistemas?"}' \
   | python3 -c "import sys, json; d=json.load(sys.stdin); print(d['answer']); print('Fuentes:', d.get('sources',''))"

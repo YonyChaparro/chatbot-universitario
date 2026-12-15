@@ -12,13 +12,19 @@ import MeshGradient from '../components/ui/MeshGradient'
 const CardNav = lazy(() => import('../components/ui/CardNav'))
 
 export function ChatPage() {
-  const { messages, isLoading, sendMessage, clearHistory } = useChat()
+  const { messages, isLoading, sendMessage, retryMessage, clearHistory } = useChat()
   const { isDark, toggleTheme } = useTheme()
-  const bottomRef = useRef<HTMLDivElement>(null)
+  const messageRefs = useRef(new Map<string, HTMLDivElement>())
   const navigate = useNavigate()
 
+  // Keep the view on the question while a reply is pending, and on the start of
+  // the reply once it arrives. Long answers must not open at their end.
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    const last = messages[messages.length - 1]
+    if (!last) return
+    const anchor = last.role === 'assistant' && last.status === 'sending' ? messages[messages.length - 2] : last
+    if (!anchor) return
+    messageRefs.current.get(anchor.id)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [messages])
 
   const handleSuggestion = useCallback((text: string) => {
@@ -90,7 +96,7 @@ export function ChatPage() {
       <Suspense fallback={null}>
         <CardNav
           items={navItems}
-          baseColor={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.55)'}
+          baseColor="var(--color-nav-bg)"
           menuColor={isDark ? '#eef1fb' : '#0c1230'}
           rightSlot={themeToggle}
           ease="circ.out"
@@ -99,12 +105,25 @@ export function ChatPage() {
 
       {/* Messages area - offset for the floating nav */}
       <main className="relative z-10 flex-1 min-h-0 overflow-y-auto px-5 pt-24 pb-8">
-        <div className="max-w-[820px] mx-auto flex flex-col gap-4">
+        <div className="max-w-[960px] mx-auto flex flex-col gap-4">
           {messages.length === 0 && <WelcomeMessage onSuggestion={handleSuggestion} />}
           {messages.map(msg => (
-            <MessageBubble key={msg.id} message={msg} />
+            // scroll-mt clears the floating header (about 80px) when a message is scrolled into view.
+            <div
+              key={msg.id}
+              ref={el => {
+                if (el) messageRefs.current.set(msg.id, el)
+                else messageRefs.current.delete(msg.id)
+              }}
+              className="scroll-mt-28"
+            >
+              <MessageBubble
+                message={msg}
+                onRetry={msg.status === 'error' ? () => retryMessage(msg.id) : undefined}
+                retryDisabled={isLoading}
+              />
+            </div>
           ))}
-          <div ref={bottomRef} />
         </div>
       </main>
 
@@ -125,7 +144,7 @@ function WelcomeMessage({ onSuggestion }: { onSuggestion: (text: string) => void
 
   return (
     <div className="text-center py-12 animate-rise">
-      <div className="mx-auto mb-4">
+      <div className="flex justify-center mb-4">
         <Auri pose="happy" size={160} />
       </div>
 
